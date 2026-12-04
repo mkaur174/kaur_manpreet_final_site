@@ -26,73 +26,32 @@ I built modular, reusable React/TypeScript components that act as building block
 2. types sets the rules, tsx is the actual code, stories runs it in Storybook, tests checks for bugs, and index makes it easy to import
 
 
-#        Codin assignment 13        #
+# Coding Assignment 14: Component Library Portfolio Website
 
-# Duplicated the existing project folder using a simple terminal copy command.
-cp -r kaur-manpreet-ui-garden kaur_manpreet_ui_garden_build_checks
-#  Navigated to the folder:
-cd kaur_manpreet_ui_garden_build_checks
+**Course:** WEBD-3012 Business Systems Build and Testing
+**Author:** Manpreet Kaur
+**GitHub Repository:** https://github.com/mkaur174/kaur_manpreet_final_site
 
-# Step 1: INSTALLING HUSKY:
-npm install husky --save-dev
-# Step 2: INITIALIZE HUSKY:
-npx husky init
+## Overview
 
-# Step 3: PRE-COMMIT FILE:
-# Step 4: Create the GitHub Actions CI Workflow:
-  1. created a folder named .github then a subfolder workflows and then a file: ci.yml
+This project is a Dockerized React and TypeScript portfolio website built on top of my reusable UI component library (`HeroImage`, `Button`, `Card`, `Label`, `Text`, `Table`, `TableHeader`, `TableRow`, `TableCell`). It highlights coursework completed in the Full-Stack Web Development program and is backed by an automated CI/CD quality pipeline using ESLint, Prettier, Husky, Jest, Storybook, and GitHub Actions.
 
-     #ci.yml :ci.yml is the GitHub Actions workflow file that I used. With each push to GitHub, it creates a fresh cloud environment, clones our code from the repository, installs the dependencies required, runs linters and unit tests, and confirms that everything builds properly.
+### Portfolio Sections Included
+* **Basic Information:** Program background, bio, and GitHub profile link.
+* **Work:** Featured coursework projects with titles, descriptions, images, repository links, and tech lists.
+* **Skills:** Technical overview categorized into Languages/Frameworks and Tools/DevOps.
+* **Resources:** Key documentation and reference tutorials with icons, summaries, and links.
+* **Developer Setup:** Local VS Code configuration, WSL terminal environment, and preferred editor font settings.
 
-# DOCKERFILE:
-Step 1: Build the React application
-Stage 2: # Stage 2: Serve the production build using Nginx
-all on port 8018
-      # Dockerfile for the coding assignment is a multi-stage build. In the first stage, we compile our React component library into production build using Node.js and in the next stage, we pack the static files in a light Nginx image running on port 8018.
+---
 
-# Build the Docker image
-docker build -t kaur_manpreet_coding_assignment13 .
-# Run the container on port 8018
-docker run -p 8018:80 --name kaur_manpreet_coding_assignment13 kaur_manpreet_coding_assignment13
-# Stop the container:
-docker stop kaur_manpreet_coding_assignment13
-# Remove the container:
-docker rm kaur_manpreet_coding_assignment13
-# Check the containers running:
-docker ps
+## Running the Application with Docker (`localhost:5575`)
 
+The `Dockerfile` uses a multi-stage build:
+1. **Build Stage (`node:18-alpine`):** Sets working directory to `/kaur_manpreet_final_site`, installs dependencies from `package-lock.json`, and compiles an optimized production bundle (`npm run build`).
+2. **Production Stage (`nginx:alpine`):** Copies the static build files into Nginx and serves the application cleanly.
 
-{ Few Changes:
-package.json Updates: Added lint and format scripts to execute ESLint and Prettier, along with a prepare script for Husky.}
+### Step 1: Clone the Repository
 
-# GITHUB PUBLIC REPOSITORY:
-1. Initialize Git in the project directory:
-git init
-2. Stage all assignment files and modifications:
-git add .
-3. Commit the changes (after updating package.json scripts):
-git commit -m "feat: complete assignment 13 files" --no-verify
-4. Renamed the default branch to main:
-git branch -M main
-5. Updated the remote origin URL to the new GitHub repository:
-git remote set-url origin https://github.com/mkaur174/kaur_manpreet_ui_garden_build_checks.git
-6. Push  local commits:
-git push origin main
-
-
-# Simulated CI Failure (Red X Verification)
-
-1. Testing CI Failure (Red X)
-To prove the pipeline catches code violations:
-1. Opened src/App.tsx and remove the semicolon from line 1.
-2. Saved the file.
-3. Run the  commands:
-   git add .
-   git commit --no-verify -m "test ci failure"
-   git push origin main
-
-# Restoring the semicolon and get a green checkmark- run:
-npm run format
-git add .
-git commit -m "fix formatting"
-git push
+git clone [https://github.com/mkaur174/kaur_manpreet_final_site.git](https://github.com/mkaur174/kaur_manpreet_final_site.git)
+cd kaur_manpreet_final_site

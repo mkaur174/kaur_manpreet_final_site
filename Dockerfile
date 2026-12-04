@@ -1,10 +1,10 @@
 # Build stage
-FROM node:18-alpine AS build
+FROM node:22-alpine AS build
 WORKDIR /kaur_manpreet_final_site
 COPY package*.json ./
-RUN npm install
+RUN npm install --legacy-peer-deps
 COPY . .
-RUN npm run build
+RUN CI=false npm run build
 
 # Production stage
 FROM nginx:alpine
