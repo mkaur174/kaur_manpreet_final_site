@@ -11,25 +11,19 @@ A personal developer portfolio built with **React**, **TypeScript**, and **Style
 
 ## Quick Start — Run Locally
 
-```bash
 npm install --legacy-peer-deps
 npm start
-```
 
 ## Build & Run with Docker + Nginx (Production)
 
-```bash
 npm run build
 docker rm -f kaur_manpreet_coding_assignment14 2>/dev/null || true
 DOCKER_BUILDKIT=0 docker build --no-cache -t kaur_manpreet_coding_assignment14 .
 docker run -d -p 5575:80 --name kaur_manpreet_coding_assignment14 kaur_manpreet_coding_assignment14
-```
 
 ## Code Quality Scripts
 
-```bash
 npm run format
 npm run format:check
 npm run lint
 npm test
-```
