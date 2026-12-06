@@ -43,8 +43,11 @@ export const Dropdown: React.FC<DropdownProps> = ({
       </option>
       {options &&
         options.map((opt, index) => (
-          <option key={index} value={typeof opt === 'object' ? opt.value : opt}>
-            {typeof opt === 'object' ? opt.label : opt}
+          <option
+            key={index}
+            value={typeof opt === 'object' ? (opt as any).value : opt}
+          >
+            {typeof opt === 'object' ? (opt as any).label : opt}
           </option>
         ))}
     </StyledSelect>
